@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-base text-zinc-200 antialiased;
+  font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  overscroll-behavior: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b2838 transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2b2838;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium
+      text-zinc-300 border border-transparent transition-colors duration-150
+      hover:bg-white/5 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60
+      disabled:opacity-40 disabled:pointer-events-none select-none whitespace-nowrap;
+  }
+  .btn-accent {
+    @apply !bg-accent/15 !text-accent-bright !border-accent/30 hover:!bg-accent/25;
+  }
+  .icon-btn {
+    @apply p-2 rounded-lg transition-colors duration-150 text-zinc-400
+      hover:bg-white/5 hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60
+      disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .field {
+    @apply bg-base-deep border border-edge rounded-lg px-2.5 py-1.5 text-sm text-zinc-200
+      placeholder:text-zinc-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/40 w-full;
+  }
+  .section-title {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-2;
+  }
+}
+
+/* Color swatch checkerboard background for transparent colors */
+.swatch-checker {
+  background-image: repeating-conic-gradient(#3f3f46 0% 25%, #18181b 0% 50%);
+  background-size: 10px 10px;
+}
+
+/* Subtle transitions that respect the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
